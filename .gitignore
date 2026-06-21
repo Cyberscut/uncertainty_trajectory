@@ -1,0 +1,22 @@
+__pycache__/
+*.py[cod]
+.idea/
+
+# New temporary experiment artifacts
+outputs/
+
+# Local datasets and generated trajectory tables
+highway_anomaly/data/
+*.csv
+
+# Preserve curated checkpoints already included in this extracted project.
+highway_anomaly/checkpoints/*
+!highway_anomaly/checkpoints/scaler.pkl
+!highway_anomaly/checkpoints/scaler_recon_pred.pkl
+!highway_anomaly/checkpoints/scaler_recon_pred_v2_L20_H5.pkl
+!highway_anomaly/checkpoints/scaler_recon_pred_v2_L32_H8.pkl
+!highway_anomaly/checkpoints/transformer_ae.pth
+!highway_anomaly/checkpoints/transformer_recon_pred.pth
+!highway_anomaly/checkpoints/transformer_recon_pred_v2_L20_H5_epoch040.pth
+!highway_anomaly/checkpoints/transformer_recon_pred_v2_L20_H5_epoch050.pth
+!highway_anomaly/checkpoints/transformer_recon_pred_v2_L32_H8_epoch040.pth

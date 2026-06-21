@@ -1,0 +1,15 @@
+torch
+torchvision
+torchaudio
+numpy
+pandas
+scikit-learn
+joblib
+matplotlib
+scipy
+opencv-python
+tensorboard
+h5py
+tqdm
+einops
+safetensors>=0.4.3
