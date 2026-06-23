@@ -44,3 +44,28 @@ python -m quality_uncertainty.auto_label_review
 3. 高分正常组的低质量比例比随机正常组高至少 20 个百分点。
 
 当前代码不会绕过人工门槛自动训练 Q 网络。
+
+## Phase 2
+
+自动 bbox 审计通过后，生成正常训练轨迹的四级合成退化：
+
+```powershell
+python -m quality_uncertainty.generate_synthetic_q_data
+```
+
+训练双头 `q_motion/q_geometry` 网络：
+
+```powershell
+D:\DevTools\Anaconda3\envs\sea-raft\python.exe -m quality_uncertainty.train_q --epochs 50 --patience 8
+```
+
+将学习到的 Q 接回 ReconPred，评估规则校准、lower-bound、条件分位校准
+和固定等权安全融合：
+
+```powershell
+D:\DevTools\Anaconda3\envs\sea-raft\python.exe -m quality_uncertainty.evaluate_q_calibration
+```
+
+正式结果位于 `outputs/q_calibration_summary.json`。合成数据可重复生成，
+因此 `synthetic_data/` 不进入 Git；当前最佳 Q checkpoint 保存在
+`quality_uncertainty/checkpoints/`。

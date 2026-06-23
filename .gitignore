@@ -4,6 +4,7 @@ __pycache__/
 
 # New temporary experiment artifacts
 outputs/
+quality_uncertainty/synthetic_data/
 
 # Local datasets and generated trajectory tables
 highway_anomaly/data/

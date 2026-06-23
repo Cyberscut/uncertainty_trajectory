@@ -26,6 +26,15 @@ class QualityAuditConfig:
         / "fusion_dataset_scores_optabl_v2c_weighted_03_07_"
         "l20e40_l32e40_noalign.csv"
     )
+    train_tracks_txt: Path = ROOT / "highway_anomaly" / "data" / "train_data.txt"
+    synthetic_dir: Path = ROOT / "quality_uncertainty" / "synthetic_data"
+    q_checkpoint_dir: Path = ROOT / "quality_uncertainty" / "checkpoints"
+    q_sequence_length: int = 20
+    q_stride: int = 10
+    q_train_max_anchors: int = 20000
+    q_val_max_anchors: int = 4000
+    frame_width: int = 856
+    frame_height: int = 480
 
     smooth_window: int = 5
     score_sigma: float = 10.0
