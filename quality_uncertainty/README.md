@@ -25,6 +25,18 @@ D:\DevTools\Anaconda3\envs\sea-raft\python.exe -m quality_uncertainty.generate_r
 python -m quality_uncertainty.evaluate_manual_audit
 ```
 
+如果只做无需人工的 bbox 规则审计，可运行：
+
+```powershell
+python -m quality_uncertainty.auto_label_review
+```
+
+该命令只根据 bbox/track 质量指标自动填表，不使用异常分数决定质量标签。
+自动结果写入 `auto_quality_label`、`auto_quality_flags` 和
+`auto_low_quality`，不会伪写 `manual_label`。至少两个独立质量指标同时
+异常时才判为自动低质量。输出属于确定性代理标签，不能表述为人工标注
+或质量真值。
+
 只有以下条件同时满足，才允许进入 Phase 2：
 
 1. 至少一个自动质量指标产生不低于 1.5 倍的高分误报富集；
