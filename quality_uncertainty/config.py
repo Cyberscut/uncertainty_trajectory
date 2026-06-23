@@ -45,6 +45,10 @@ class QualityAuditConfig:
     gap_neighborhood: int = 10
 
     @property
+    def root(self) -> Path:
+        return ROOT
+
+    @property
     def scales(self) -> tuple[tuple[int, int, str, str], ...]:
         return (
             (

@@ -66,6 +66,12 @@ D:\DevTools\Anaconda3\envs\sea-raft\python.exe -m quality_uncertainty.train_q --
 D:\DevTools\Anaconda3\envs\sea-raft\python.exe -m quality_uncertainty.evaluate_q_calibration
 ```
 
+在完整 `0.8500` SOTA 后处理系统上验证 Q：
+
+```powershell
+D:\DevTools\Anaconda3\envs\sea-raft\python.exe -m quality_uncertainty.evaluate_q_on_sota
+```
+
 正式结果位于 `outputs/q_calibration_summary.json`。合成数据可重复生成，
 因此 `synthetic_data/` 不进入 Git；当前最佳 Q checkpoint 保存在
 `quality_uncertainty/checkpoints/`。
